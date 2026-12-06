@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive interactive to-do list with LocalStorage persistence.">
+  <meta name="theme-color" content="#101b35">
+  <title>Taskflow — Your daily task manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Taskflow home">
+        <span class="brand-icon" aria-hidden="true">✓</span>
+        <span>taskflow<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> YOUR PERSONAL TASK SPACE</div>
+    </header>
+
+    <main class="app-layout">
+      <section class="welcome">
+        <div class="date-label" id="today-label">YOUR DAY, YOUR PACE</div>
+        <h1>Make today<br><span>count.</span></h1>
+        <p class="welcome-copy">A little progress each day adds up to big results. Let's get things done.</p>
+        <div class="progress-card">
+          <div class="progress-heading"><span>DAILY PROGRESS</span><strong id="progress-percent">0%</strong></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+          <p id="progress-message">Every completed task is a win.</p>
+        </div>
+        <div class="quote-mark">“</div>
+        <p class="side-quote">Focus on what moves you forward.</p>
+      </section>
+
+      <section class="todo-panel" aria-labelledby="list-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2 id="list-title">My tasks<span class="heading-period">.</span></h2>
+          </div>
+          <div class="task-total"><strong id="total-count">0</strong><span>TASKS</span></div>
+        </div>
+
+        <form class="add-form" id="form">
+          <label class="sr-only" for="task-input">Add a new task</label>
+          <span class="input-plus" aria-hidden="true">+</span>
+          <input id="task-input" name="task" type="text" placeholder="What needs to be done?" maxlength="160" autocomplete="off">
+          <button type="submit" class="add-button">Add task <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="input-hint" id="input-hint" aria-live="polite">Press Enter to quickly add a task.</p>
+
+        <div class="list-toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+            <button type="button" class="filter-button" data-filter="active" aria-pressed="false">Active <span id="active-count">0</span></button>
+            <button type="button" class="filter-button" data-filter="done" aria-pressed="false">Done <span id="done-count">0</span></button>
+          </div>
+          <button type="button" class="clear-button" id="clear-completed">Clear completed</button>
+        </div>
+
+        <ul class="task-list" id="list" aria-label="Your tasks"></ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">✳</div>
+          <h3 id="empty-title">A fresh start.</h3>
+          <p id="empty-copy">Add your first task above and make it happen.</p>
+        </div>
+
+        <footer class="list-footer">
+          <span><span class="footer-check">✓</span> Saved automatically on this device</span>
+          <span id="remaining-label">0 tasks left</span>
+        </footer>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> TASKFLOW</span>
+      <span>ONE TASK AT A TIME <span class="footer-star">✳</span></span>
+    </footer>
+  </div>
+</body>
+</html>
